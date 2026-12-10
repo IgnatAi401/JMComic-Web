@@ -184,8 +184,9 @@ export const communityBarHtml = (item) => {
             <span class="vote-count" title="推荐人数">${icon("flame")}<b class="num">${Number(item.recommenders) || 0}</b> 人推荐</span>
             ${voteButton("good", "thumbUp", "好看", item.good)}
             ${voteButton("bad", "thumbDown", "不好看", item.bad)}
+            <button class="reaction-add" type="button" data-react-add aria-label="添加表情回应" title="添加表情回应">${icon("smile")}<span aria-hidden="true">+</span></button>
         </div>
-        <div class="reaction-bar">${chips}<button class="reaction-add" type="button" data-react-add aria-label="添加表情回应" title="添加表情回应">${icon("smile")}<span aria-hidden="true">+</span></button></div>
+        ${chips ? `<div class="reaction-bar">${chips}</div>` : ""}
     </div>`;
 };
 

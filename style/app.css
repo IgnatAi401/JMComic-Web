@@ -1195,6 +1195,10 @@ a.cover:active { transform: scale(0.98); transition-duration: var(--t-fast); }
    adding to the card's height; rich-cards.js folds the tags that do not fit into "+N". */
 .rich-tags { flex: 1 0 0; height: 0; min-height: 22px; gap: 4px; align-content: flex-start; overflow: hidden; }
 @media (pointer: coarse) { .rich-tags { min-height: 26px; } }
+/* Phones: the title and the wrapped stats row leave just under two tag rows beside the
+   cover, so keep room for two; the cover stretches the few pixels this adds. */
+@media (max-width: 699px) { .rich-tags { min-height: 48px; } }
+@media (max-width: 699px) and (pointer: coarse) { .rich-tags { min-height: 56px; } }
 .rich-tags > [hidden] { display: none; }
 .rich-card:not([data-details="ready"]):not([data-details="error"]) .rich-tags::before {
     content: "";
@@ -1919,7 +1923,8 @@ a.cover:active { transform: scale(0.98); transition-duration: var(--t-fast); }
 .reaction-chip b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
 .reaction-chip[aria-pressed="true"] { border-color: var(--accent-line); background: var(--accent-soft); }
 .reaction-chip[aria-pressed="true"] b { color: var(--accent-text); }
-.reaction-add { padding: 0 8px; border-style: dashed; background: transparent; }
+/* Sits at the right end of the vote row; the chips get their own row only when there are some. */
+.reaction-add { margin-left: auto; padding: 0 8px; border-style: dashed; background: transparent; }
 .reaction-add svg { width: 15px; height: 15px; }
 .reaction-add span { font-weight: 600; line-height: 1; }
 @media (hover: hover) { .reaction-chip:hover:not(:disabled), .reaction-add:hover:not(:disabled) { background: var(--hover); color: var(--text); } }
