@@ -15,6 +15,11 @@ const isLineFailure = (error) => error?.name === "AbortError"
     || error?.httpStatus >= 500
     || error?.lineFailure === true;
 
+/* A broken line may answer 200 with the chapter's metadata but no images; try the next line instead. */
+const isReadableChapter = (value) => value?.id != null
+    && Array.isArray(value.images)
+    && value.images.some(Boolean);
+
 /** Browser client for the JM mobile API. Account calls pass the login session explicitly. */
 class JmcomicApi {
     accessToken = null;
@@ -392,14 +397,9 @@ class JmcomicApi {
         if (!this.chapterRequests.has(id)) {
             const request = (async () => {
                 const cached = await readCache("chapter", id, 3 * 24 * 60 * 60);
-                if (cached && !Array.isArray(cached) && cached.id != null) return cached;
+                if (isReadableChapter(cached)) return cached;
                 const { result } = await this.#requestApi(`/chapter?id=${encodeURIComponent(id)}`, {
-                    validate: (value) => Boolean(
-                        value
-                        && !Array.isArray(value)
-                        && typeof value === "object"
-                        && value.id != null,
-                    ),
+                    validate: isReadableChapter,
                 });
                 writeCache("chapter", id, result);
                 return result;
