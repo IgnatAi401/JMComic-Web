@@ -1128,7 +1128,8 @@ a.cover:active { transform: scale(0.98); transition-duration: var(--t-fast); }
 @media (hover: hover) {
     .later-toggle:hover { background: var(--hover); color: var(--text); }
 }
-.rich-card > .cover { align-self: stretch; }
+/* A fixed width: stretched taller, an aspect-ratio cover would otherwise widen over the text. */
+.rich-card > .cover { align-self: stretch; width: 100%; }
 .rich-card-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 /* From 700px the cover always leaves the body 20px+ to spare, so nothing needs stretching:
    the body ignores its content when sized and the cover keeps its own ratio. Safari then
@@ -1196,9 +1197,16 @@ a.cover:active { transform: scale(0.98); transition-duration: var(--t-fast); }
 .rich-tags { flex: 1 0 0; height: 0; min-height: 22px; gap: 4px; align-content: flex-start; overflow: hidden; }
 @media (pointer: coarse) { .rich-tags { min-height: 26px; } }
 /* Phones: the title and the wrapped stats row leave just under two tag rows beside the
-   cover, so keep room for two; the cover stretches the few pixels this adds. */
-@media (max-width: 699px) { .rich-tags { min-height: 48px; } }
-@media (max-width: 699px) and (pointer: coarse) { .rich-tags { min-height: 56px; } }
+   cover, so keep room for two; the cover stretches the few pixels this adds. Cards with
+   an extra note line (书架) keep one, or the cover would grow a lot and crop hard. */
+@media (max-width: 699px) {
+    .rich-tags { min-height: 48px; }
+    .rich-note ~ .rich-tags { min-height: 22px; }
+}
+@media (max-width: 699px) and (pointer: coarse) {
+    .rich-tags { min-height: 56px; }
+    .rich-note ~ .rich-tags { min-height: 26px; }
+}
 .rich-tags > [hidden] { display: none; }
 .rich-card:not([data-details="ready"]):not([data-details="error"]) .rich-tags::before {
     content: "";
