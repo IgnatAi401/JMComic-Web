@@ -13,7 +13,7 @@ const observer = typeof IntersectionObserver === "function"
 
 function loadCover(cover) {
     const image = cover.querySelector("img");
-    const sources = [cover.dataset.coverSrc, cover.dataset.coverFallback].filter(Boolean);
+    const sources = [cover.dataset.coverSrc, ...String(cover.dataset.coverFallback || "").split(" ")].filter(Boolean);
     if (!image || !sources.length) return;
     let index = 0;
     cover.classList.add("is-loading");
@@ -52,14 +52,14 @@ export const coverUrlFor = (item) => {
 export const coverHtml = (item, { href = "", index = "", hiddenFromA11y = true, eager = false } = {}) => {
     const id = String(item?.id ?? "");
     const primary = coverUrlFor(item);
-    const fallback = id ? jmApi.getCoverImageURL(id) : "";
+    const fallback = id ? jmApi.getCoverImageURLs(id).filter((url) => url !== primary).join(" ") : "";
     const tag = href ? "a" : "div";
     const attrs = [
         `class="cover"`,
         href ? `href="${escapeHtml(href)}"` : "",
         href && hiddenFromA11y ? `tabindex="-1" aria-hidden="true"` : "",
         `data-cover-src="${escapeHtml(primary)}"`,
-        fallback && fallback !== primary ? `data-cover-fallback="${escapeHtml(fallback)}"` : "",
+        fallback ? `data-cover-fallback="${escapeHtml(fallback)}"` : "",
         eager ? `data-cover-eager="true"` : "",
     ].filter(Boolean).join(" ");
     return `<${tag} ${attrs}>${index ? `<span class="cover-index">${escapeHtml(index)}</span>` : ""}<img alt="" width="300" height="400" /></${tag}>`;

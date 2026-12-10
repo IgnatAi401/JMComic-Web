@@ -166,7 +166,7 @@ class RandomPick {
         later.dataset.watchLater = JSON.stringify({ id, name: title, author: authors, cover_url: coverUrl });
         later.disabled = false;
         syncWatchLaterButtons(this.root);
-        this.mountCover(cover, [coverUrl, jmApi.getCoverImageURL(id)], title);
+        this.mountCover(cover, [coverUrl, ...jmApi.getCoverImageURLs(id)], title);
         this.renderPager();
     }
 

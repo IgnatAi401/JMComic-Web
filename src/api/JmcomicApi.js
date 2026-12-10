@@ -609,7 +609,15 @@ class JmcomicApi {
     }
 
     getCoverImageURL(id) {
-        return `https://${this.imgServers[Number(id) % 5]}/media/albums/${id}_3x4.jpg`;
+        return this.getCoverImageURLs(id)[0];
+    }
+
+    // Some image nodes miss a cover (they answer 200 with an empty HTML body), so
+    // callers try the usual node first and then every other one.
+    getCoverImageURLs(id) {
+        const start = Number(id) % 5 || 0;
+        const servers = [...this.imgServers.slice(start), ...this.imgServers.slice(0, start)];
+        return servers.map((server) => `https://${server}/media/albums/${id}_3x4.jpg`);
     }
 
     getChapterImageServers() {
